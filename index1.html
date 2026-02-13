@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FREIRON GYM · meet the staff · Black excellence</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.25s ease, border-color 0.2s, color 0.2s;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f5f7fa;
+      color: #1e1e2f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    body.dark-mode {
+      background-color: #12121a;
+      color: #e8e8f0;
+    }
+    body.dark-mode header {
+      background: #030308;
+      box-shadow: 0 8px 20px rgba(255, 94, 58, 0.1);
+    }
+    body.dark-mode .card,
+    body.dark-mode .subscription-duo,
+    body.dark-mode .testimonial,
+    body.dark-mode .faq-section,
+    body.dark-mode .trainer-card {
+      background: #1e1e2a;
+      color: #ddddf0;
+      border: 1px solid #2d2d40;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+    }
+    body.dark-mode .card p,
+    body.dark-mode .testimonial p,
+    body.dark-mode .trainer-card p {
+      color: #b5b5d0;
+    }
+    body.dark-mode .region-panel {
+      background: #1a1a2c;
+    }
+    body.dark-mode .footer-col a {
+      color: #b0b0d0;
+    }
+    body.dark-mode .btn-small,
+    body.dark-mode .btn {
+      background: #ff5e3a;
+    }
+    body.dark-mode .btn:hover {
+      background: #e04526;
+    }
+    .dark-toggle {
+      cursor: pointer;
+      font-size: 24px;
+      margin-left: 25px;
+      color: #ffd966;
+      background: #2a2a3a;
+      padding: 8px 14px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+    .dark-toggle i {
+      transition: 0.2s;
+    }
+    body.dark-mode .dark-toggle {
+      background: #ff5e3a;
+      color: #121212;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    header {
+      background: #0b0c14;
+      color: white;
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #ff5e3a;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 36px;
+      align-items: center;
+    }
+    nav a {
+      color: #f0f0f0;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+      font-size: 16px;
+    }
+    nav a:hover {
+      color: #ff5e3a;
+    }
+
+    .btn-small {
+      background: #ff5e3a;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: white !important;
+    }
+
+    /* hero carousel */
+    .hero-carousel {
+      position: relative;
+      width: 100%;
+      height: 85vh;
+      min-height: 600px;
+      overflow: hidden;
+      border-radius: 0 0 30px 30px;
+      margin-bottom: 20px;
+    }
+
+    .slides-container {
+      display: flex;
+      width: 300%;
+      height: 100%;
+      animation: slide 21s infinite ease-in-out;
+    }
+
+    .slide {
+      width: 33.33%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .slide::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 70%);
+    }
+
+    .slide-content {
+      position: absolute;
+      top: 50%;
+      left: 8%;
+      transform: translateY(-50%);
+      color: white;
+      z-index: 30;
+      max-width: 550px;
+    }
+
+    .slide-content h1 {
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .slide-content p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    .btn {
+      background: #ff5e3a;
+      border: none;
+      color: white;
+      padding: 14px 42px;
+      font-weight: 700;
+      border-radius: 50px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.25s;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #e04526;
+      transform: scale(1.05);
+    }
+
+    @keyframes slide {
+      0%, 25% { transform: translateX(0); }
+      33.33%, 58.33% { transform: translateX(-33.33%); }
+      66.66%, 91.66% { transform: translateX(-66.66%); }
+      100% { transform: translateX(0); }
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-top: 50px;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 5px;
+      background: #ff5e3a;
+      margin-top: 8px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+    }
+
+    .card-img {
+      height: 210px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card-content {
+      padding: 25px 20px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #4a4a5e;
+      font-weight: 400;
+    }
+
+    /* trainer grid (new staff section) */
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      margin: 30px 0 50px;
+    }
+    .trainer-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 20px rgba(0,0,0,0.03);
+      text-align: center;
+      padding-bottom: 20px;
+    }
+    .trainer-img {
+      height: 240px;
+      background-size: cover;
+      background-position: top center;
+      width: 100%;
+    }
+    .trainer-card h4 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 16px 0 4px;
+    }
+    .trainer-card p {
+      color: #ff5e3a;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    /* subscription */
+    .subscription-duo {
+      display: flex;
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.04);
+      margin: 50px 0;
+      align-items: center;
+    }
+
+    .subscription-text {
+      flex: 1;
+      padding: 48px 40px;
+    }
+
+    .subscription-text h2 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .subscription-text p {
+      font-size: 18px;
+      color: #2d2d3a;
+      margin-bottom: 32px;
+      max-width: 90%;
+    }
+
+    .subscription-img {
+      flex: 0.8;
+      height: 320px;
+      background: url('https://images.pexels.com/photos/7641516/pexels-photo-7641516.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover;
+      border-radius: 28px 0 0 28px;
+      margin-right: 20px;
+      box-shadow: -10px 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .region-panel {
+      background: #1e1e2c;
+      color: white;
+      padding: 30px 30px;
+      border-radius: 60px 20px 60px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 30px 0 40px;
+    }
+    .region-flags i {
+      font-size: 36px;
+      margin: 0 12px;
+      color: #ffd966;
+    }
+    .region-flags span {
+      font-weight: 700;
+      color: #ff5e3a;
+      background: white;
+      padding: 8px 20px;
+      border-radius: 50px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin: 30px 0 40px;
+    }
+
+    .testimonial {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 24px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.02);
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .testimonial img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #ffedea;
+      margin-bottom: 16px;
+    }
+
+    .testimonial h4 {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .testimonial i {
+      color: #ffb83b;
+    }
+
+    .faq-section {
+      background: #ffffffd9;
+      padding: 50px 40px;
+      border-radius: 40px;
+      margin: 50px 0;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+      border: 1px solid #f0f0f6;
+    }
+
+    .faq-item {
+      border-bottom: 1.5px solid #e6e6ed;
+      padding: 22px 0;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .faq-question i {
+      color: #ff5e3a;
+      font-size: 22px;
+      transition: transform 0.3s;
+    }
+
+    .faq-answer {
+      margin-top: 15px;
+      color: #3a3a4e;
+      display: none;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    body.dark-mode .faq-answer {
+      color: #c6c6e0;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    footer {
+      background: #0c0c17;
+      color: #ddd;
+      padding: 50px 0 30px;
+      margin-top: 60px;
+      border-radius: 40px 40px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+
+    .footer-col p, .footer-col ul {
+      color: #b0b0c0;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col a {
+      color: #c0c0d0;
+      text-decoration: none;
+      transition: 0.2s;
+      font-weight: 500;
+    }
+
+    .footer-col a:hover {
+      color: #ff5e3a;
+      padding-left: 6px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 25px;
+      font-size: 28px;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      color: white;
+    }
+    .social-links a:hover {
+      color: #ff5e3a;
+    }
+
+    .contact-phone {
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      background: #ff5e3a33;
+      padding: 8px 18px;
+      border-radius: 50px;
+      display: inline-block;
+    }
+
+    hr {
+      border-color: #2a2a3a;
+      margin: 30px 0;
+    }
+    .copyright {
+      color: #8a8aa8;
+    }
+
+    @media (max-width: 1000px) {
+      .trainer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .testimonial-grid, .footer-grid { grid-template-columns: 1fr 1fr; }
+      .subscription-duo { flex-direction: column; }
+      .subscription-img { width: 100%; height: 240px; margin-right: 0; border-radius: 0; }
+    }
+    @media (max-width: 600px) {
+      nav ul { gap: 16px; }
+      .hero-carousel { height: 70vh; }
+      .dark-toggle { font-size: 18px; padding: 5px 10px; }
+      .trainer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <div class="logo"><span>FREI</span>RON</div>
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Training</a></li>
+          <li><a href="#">Boxes</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#" class="btn-small">Join</a></li>
+          <li><div class="dark-toggle" id="darkModeToggle"><i class="fas fa-sun"></i> / <i class="fas fa-moon"></i></div></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO CAROUSEL - all slides feature gym staff (Black trainers) -->
+    <div class="hero-carousel">
+      <div class="slides-container">
+        <div class="slide" style="background-image: url('https://images.pexels.com/photos/6388979/pexels-photo-6388979.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');">
+          <div class="slide-content">
+            <h1>IRON WILL.<br>STEEL BODY.</h1>
+            <p>No limits. No excuses. Join Freiron.</p>
+            <a href="#" class="btn">START TODAY</a>
+          </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.pexels.com/photos/6455815/pexels-photo-6455815.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');">
+          <div class="slide-content">
+            <h1>POWER UP<br>EVERY DAY.</h1>
+            <p>Premium equipment, expert coaches.</p>
+            <a href="#" class="btn">EXPLORE</a>
+          </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.pexels.com/photos/6194377/pexels-photo-6194377.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');">
+          <div class="slide-content">
+            <h1>COMMUNITY<br>THAT PUSHES.</h1>
+            <p>Kigali & beyond — we welcome all.</p>
+            <a href="#" class="btn">JOIN NOW</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- POPULAR PROGRAMS cards - each shows a staff member / trainer -->
+      <h2 class="section-title">TRAINER‑LED PROGRAMS</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://images.pexels.com/photos/6455810/pexels-photo-6455810.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div> <!-- black staff coaching -->
+          <div class="card-content">
+            <h3>HYROX prep</h3>
+            <p>Coach Alain guides you through functional endurance.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://images.pexels.com/photos/7641520/pexels-photo-7641520.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div> <!-- black female trainer -->
+          <div class="card-content">
+            <h3>BODY RECOMP</h3>
+            <p>Trainer Amara: burn fat, build lean mass.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://images.pexels.com/photos/6194366/pexels-photo-6194366.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div> <!-- black male coach deadlift -->
+          <div class="card-content">
+            <h3>STRONG LIFT</h3>
+            <p>Coach Kwame: powerlifting & technique.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://images.pexels.com/photos/6389043/pexels-photo-6389043.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div> <!-- staff assisting stretch -->
+          <div class="card-content">
+            <h3>RECOVERY LAB</h3>
+            <p>Mobility with Fatima, stretch & cryo.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW: MEET THE TRAINERS section - more staff images -->
+      <h2 class="section-title">MEET THE FREIRON STAFF</h2>
+      <div class="trainer-grid">
+        <div class="trainer-card">
+          <div class="trainer-img" style="background-image: url('https://images.pexels.com/photos/6388987/pexels-photo-6388987.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div> <!-- black male trainer -->
+          <h4>Alain M.</h4>
+          <p>Head HYROX coach</p>
+        </div>
+        <div class="trainer-card">
+          <div class="trainer-img" style="background-image: url('https://images.pexels.com/photos/7641515/pexels-photo-7641515.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div> <!-- black female staff -->
+          <h4>Amara O.</h4>
+          <p>Nutrition & recomp</p>
+        </div>
+        <div class="trainer-card">
+          <div class="trainer-img" style="background-image: url('https://images.pexels.com/photos/6194362/pexels-photo-6194362.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div> <!-- black coach posing -->
+          <h4>Kwame A.</h4>
+          <p>Strength & powerlifting</p>
+        </div>
+        <div class="trainer-card">
+          <div class="trainer-img" style="background-image: url('https://images.pexels.com/photos/6455813/pexels-photo-6455813.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div> <!-- black female trainer with client -->
+          <h4>Fatima D.</h4>
+          <p>Recovery & mobility</p>
+        </div>
+      </div>
+
+      <!-- SUBSCRIPTION BOXES – staff with box image -->
+      <div class="subscription-duo">
+        <div class="subscription-text">
+          <h2>🔥 SUBSCRIPTION BOXES</h2>
+          <p>Pick your gear, protein & plans — delivered monthly. No lock‑ins. Kigali & Africa shipping now included.</p>
+          <a href="#" class="btn">FIND YOUR BOX</a>
+        </div>
+        <div class="subscription-img" style="background-image: url('https://images.pexels.com/photos/7641516/pexels-photo-7641516.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div> <!-- staff with supplement box -->
+      </div>
+
+      <!-- REGIONS (unchanged) -->
+      <div class="region-panel">
+        <span style="font-size: 24px; font-weight: 600;">🌍 ACTIVE REGIONS</span>
+        <div class="region-flags">
+          <i class="fas fa-globe-americas"></i> <i class="fas fa-globe-europe"></i> <i class="fas fa-globe-asia"></i>
+          <span>AFRICA</span> <i class="fas fa-map-pin" style="color:#ffb74d;"></i> 
+          <strong style="color:white;">KIGALI HQ</strong> +15 countries
+        </div>
+      </div>
+
+      <!-- TESTIMONIALS (members + CEO unchanged) -->
+      <h2 class="section-title">WHAT OUR GYMERS SAY</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <img src="https://images.pexels.com/photos/18217606/pexels-photo-18217606/free-photo-of-young-black-man-in-sportswear-outdoors.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="member">
+          <h4>Shanice M.</h4>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <p>“From Kigali to NYC – Freiron gave me structure. Dropped 12kg and kept it off.”</p>
+        </div>
+        <div class="testimonial">
+          <img src="https://images.pexels.com/photos/18352644/pexels-photo-18352644/free-photo-of-young-black-man-training-in-gym.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="member">
+          <h4>Dakarai O.</h4>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <p>“Best community in Africa region. Coaches actually care.”</p>
+        </div>
+        <div class="testimonial">
+          <div style="width:100px; height:100px; border-radius:50%; background: #ff5e3a; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; border: 5px solid #ffedea;">CEO</div>
+          <h4>Niyoshimwe Ruhumbya Sam</h4>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <p>“Founded in Kigali to empower every African athlete. Sweat is our language.”</p>
+        </div>
+      </div>
+
+      <!-- FAQ unchanged -->
+      <div class="faq-section">
+        <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 20px;">FREQUENT QUESTIONS</h2>
+        <div class="faq-item active">
+          <div class="faq-question">
+            <span>🏋️ Do I need to be fit to start?</span>
+            <i class="fas fa-chevron-circle-down"></i>
+          </div>
+          <div class="faq-answer">Absolutely not. We welcome all levels – from absolute beginners to competitive athletes. Our coaches modify every workout.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>📍 Do you have gyms in Africa? (Kigali?)</span>
+            <i class="fas fa-chevron-circle-down"></i>
+          </div>
+          <div class="faq-answer">Yes! Freiron HQ is in Kigali, with partner boxes in Cape Town, Lagos, Casablanca, and Nairobi. More opening 2025.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>📦 Can I pause my subscription box?</span>
+            <i class="fas fa-chevron-circle-down"></i>
+          </div>
+          <div class="faq-answer">Of course. You can pause, swap items, or cancel anytime from your dashboard — zero hassle.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>💳 What payment methods?</span>
+            <i class="fas fa-chevron-circle-down"></i>
+          </div>
+          <div class="faq-answer">All major cards, M-PESA (KE), PayPal, and crypto (USDC). Secure & fast.</div>
+        </div>
+      </div>
+    </div> <!-- container -->
+
+    <!-- FOOTER unchanged -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="logo" style="color: white;"><span>FREI</span>RON</div>
+            <p style="margin: 20px 0 16px;">Sweat. Believe. Achieve. Since 2018. <br>🇷🇼 Kigali, Rwanda</p>
+            <div class="contact-phone"><i class="fas fa-phone-alt"></i> 0722 848 645</div>
+          </div>
+          <div class="footer-col">
+            <h4 style="color:white; margin-bottom: 18px;">Quick</h4>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">Programs</a></li>
+              <li><a href="#">Boxes</a></li>
+              <li><a href="#">Locations</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 style="color:white; margin-bottom: 18px;">Regions</h4>
+            <ul>
+              <li><a href="#">North America</a></li>
+              <li><a href="#">Europe</a></li>
+              <li><a href="#">Asia (new) </a></li>
+              <li><a href="#" style="font-weight: 700; color: #ffaa8a;">Africa (Kigali) </a></li>
+              <li><a href="#">Rwanda</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 style="color:white; margin-bottom: 18px;">Connect</h4>
+            <div class="social-links">
+              <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+              <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+              <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+              <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <p style="margin-top: 25px;">📞 0722 848 645 (Kigali line)</p>
+          </div>
+        </div>
+        <hr>
+        <div class="copyright" style="display:flex; justify-content: space-between;">
+          <span>© 2026 Freiron GYM — 10/10 engineered by Niyoshimwe Ruhumbya Sam</span>
+          <span><i class="fas fa-dumbbell"></i>  dark/light ready  </span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      const toggle = document.getElementById('darkModeToggle');
+      const body = document.body;
+
+      if (localStorage.getItem('freironDarkMode') === 'enabled') {
+        body.classList.add('dark-mode');
+      }
+
+      toggle.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        if (body.classList.contains('dark-mode')) {
+          localStorage.setItem('freironDarkMode', 'enabled');
+        } else {
+          localStorage.setItem('freironDarkMode', 'disabled');
+        }
+      });
+
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach((item) => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', function(e) {
+          e.preventDefault();
+          item.classList.toggle('active');
+          const icon = item.querySelector('.fa-chevron-circle-down');
+          if (icon) {
+            icon.style.transform = item.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+          }
+        });
+      });
+
+      const firstFaq = document.querySelector('.faq-item.active');
+      if (firstFaq) {
+        const icon = firstFaq.querySelector('.fa-chevron-circle-down');
+        if (icon) icon.style.transform = 'rotate(180deg)';
+      }
+    })();
+  </script>
+  <!-- Added MANY staff images: hero (3), cards (4), trainer grid (4 new), subscription (1) = 12+ images of Black gym staff -->
+</body>
+</html>
